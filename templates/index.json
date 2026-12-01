@@ -566,6 +566,14 @@
     "features_and_categories_6nNe3C": {
       "type": "features-and-categories",
       "blocks": {
+        "category_KJ7iXJ": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/heyday-wake-boats-decal-sticker-03_water-1.webp",
+            "title": "",
+            "link": "shopify://products/universal-wake-tower-bimini-extension"
+          }
+        },
         "category_eKU7Dh": {
           "type": "category",
           "settings": {
@@ -656,6 +664,7 @@
         }
       },
       "block_order": [
+        "category_KJ7iXJ",
         "category_eKU7Dh",
         "category_FPEeGY",
         "category_kH4hhy",
@@ -668,7 +677,6 @@
         "category_LePmLE",
         "category_rEVTfG"
       ],
-      "disabled": true,
       "custom_css": [
         "p {color: white !important;}",
         ".category-title {position: absolute; left: 0rem; right: 0rem; bottom: 0rem; top: auto; z-index: 1; color: white; font-size: 1.5rem; text-align: center; padding: 0; text-shadow: 1px 2px 3px black;}"
