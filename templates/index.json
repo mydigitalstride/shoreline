@@ -566,14 +566,6 @@
     "features_and_categories_6nNe3C": {
       "type": "features-and-categories",
       "blocks": {
-        "category_KJ7iXJ": {
-          "type": "category",
-          "settings": {
-            "image": "shopify://shop_images/heyday-wake-boats-decal-sticker-03_water-1.webp",
-            "title": "",
-            "link": "shopify://products/universal-wake-tower-bimini-extension"
-          }
-        },
         "category_eKU7Dh": {
           "type": "category",
           "settings": {
@@ -646,6 +638,14 @@
             "link": "shopify://collections/tige-boats-bimini-extension"
           }
         },
+        "category_KJ7iXJ": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/heyday-wake-boats-decal-sticker-03_water-1.webp",
+            "title": "",
+            "link": "shopify://products/universal-wake-tower-bimini-extension"
+          }
+        },
         "category_LePmLE": {
           "type": "category",
           "settings": {
@@ -664,7 +664,6 @@
         }
       },
       "block_order": [
-        "category_KJ7iXJ",
         "category_eKU7Dh",
         "category_FPEeGY",
         "category_kH4hhy",
@@ -674,6 +673,7 @@
         "category_mVmB7H",
         "category_EzLA6b",
         "category_eKx8Qe",
+        "category_KJ7iXJ",
         "category_LePmLE",
         "category_rEVTfG"
       ],
