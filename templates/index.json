@@ -637,6 +637,22 @@
             "title": "",
             "link": "shopify://collections/tige-boats-bimini-extension"
           }
+        },
+        "category_LePmLE": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/regal_marine_industries_inc__logo.jpg",
+            "title": "",
+            "link": "shopify://collections/regal-boats"
+          }
+        },
+        "category_rEVTfG": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/images_5.jpg",
+            "title": "",
+            "link": "shopify://collections/chaparral-boats"
+          }
         }
       },
       "block_order": [
@@ -648,7 +664,9 @@
         "category_8trzHh",
         "category_mVmB7H",
         "category_EzLA6b",
-        "category_eKx8Qe"
+        "category_eKx8Qe",
+        "category_LePmLE",
+        "category_rEVTfG"
       ],
       "disabled": true,
       "custom_css": [
