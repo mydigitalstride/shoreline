@@ -183,13 +183,15 @@ p { color:white !important; }
   .features-and-categories{padding:3rem 1.5rem !important}
   .features-row{flex-direction:column;align-items:center;gap:1.5rem}
   .feature-divider{width:80%}
-  .categories-grid{flex-direction:column;align-items:center;gap:1.5rem}
-  .category-cards{max-width:320px;width:100%;margin:0 auto}
-  .category-image{height:250px}
+
+  .categories-grid{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:1rem}
+  .category-cards{flex:0 0 calc(50% - 0.5rem) !important;max-width:calc(50% - 0.5rem);width:auto;margin:0}
+
+  .category-image{height:180px}
 }
 
 @media (max-width:480px){
-  .category-image{height:220px}
+  .category-image{height:150px}
   .categories-heading{font-size:1.7rem}
 }
 
