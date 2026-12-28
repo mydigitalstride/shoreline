@@ -1,0 +1,295 @@
+{%- comment -%}
+  Custom marquee: seamless scrolling strip of text and images.
+  Install: Online Store > Themes > ... > Edit code > Sections > add "custom-marquee.liquid"
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+
+  case s.font
+    when 'heading'
+      assign font_family = 'var(--font-heading-family, var(--font-heading--family, inherit))'
+    else
+      assign font_family = 'inherit'
+  endcase
+-%}
+
+{%- if section.blocks.size > 0 -%}
+  <style>
+    custom-marquee {
+      display: block;
+      overflow: hidden;
+      background: var(--cm-bg);
+      color: var(--cm-color);
+      padding-block: var(--cm-padding);
+      font-family: var(--cm-font);
+      font-size: var(--cm-size-mobile);
+      font-weight: var(--cm-weight);
+      line-height: 1.2;
+    }
+    custom-marquee .cm-track {
+      display: flex;
+      width: max-content;
+      direction: ltr;
+    }
+    custom-marquee .cm-group {
+      display: flex;
+      flex: none;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    custom-marquee .cm-item {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: var(--cm-gap);
+      margin: 0;
+      padding: 0 var(--cm-gap) 0 0;
+      white-space: nowrap;
+    }
+    custom-marquee .cm-item a {
+      color: inherit;
+      text-decoration: none;
+    }
+    custom-marquee .cm-item a:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    custom-marquee .cm-item a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+    custom-marquee .cm-item img {
+      display: block;
+      width: auto;
+      max-width: none;
+      height: var(--cm-image-height);
+    }
+    custom-marquee .cm-separator {
+      display: inline-flex;
+      color: var(--cm-separator);
+    }
+    custom-marquee .cm-separator svg {
+      width: 1.8em;
+      height: 0.6em;
+    }
+    custom-marquee .cm-track.is-ready {
+      animation: cm-scroll var(--cm-duration) linear infinite;
+      animation-direction: var(--cm-direction);
+    }
+    custom-marquee[data-pause='true']:hover .cm-track,
+    custom-marquee:focus-within .cm-track,
+    custom-marquee.is-paused .cm-track {
+      animation-play-state: paused;
+    }
+    @keyframes cm-scroll {
+      to { transform: translateX(calc(-1 * var(--cm-distance))); }
+    }
+    @media screen and (min-width: 750px) {
+      custom-marquee { font-size: var(--cm-size-desktop); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      custom-marquee { overflow-x: auto; }
+      custom-marquee .cm-track.is-ready { animation: none; }
+      custom-marquee .cm-group[aria-hidden='true'] { display: none; }
+    }
+  </style>
+
+  <custom-marquee
+    role="region"
+    aria-label="{{ s.label | default: 'Announcements' | escape }}"
+    data-speed="{{ s.speed }}"
+    data-pause="{{ s.pause_on_hover }}"
+    style="
+      --cm-bg: {{ s.background }};
+      --cm-color: {{ s.text_color }};
+      --cm-separator: {{ s.separator_color }};
+      --cm-padding: {{ s.padding }}px;
+      --cm-gap: {{ s.gap }}px;
+      --cm-size-desktop: {{ s.size_desktop }}px;
+      --cm-size-mobile: {{ s.size_mobile }}px;
+      --cm-weight: {{ s.weight }};
+      --cm-image-height: {{ s.image_height }}px;
+      --cm-direction: {{ s.direction }};
+      --cm-font: {{ font_family }};
+      {% if s.uppercase %}text-transform: uppercase; letter-spacing: 0.04em;{% endif %}
+    "
+  >
+    <div class="cm-track">
+      <ul class="cm-group" role="list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign show = false
+            if block.type == 'text' and block.settings.text != blank
+              assign show = true
+            elsif block.type == 'image' and block.settings.image != blank
+              assign show = true
+            endif
+          -%}
+          {%- if show -%}
+            <li class="cm-item" {{ block.shopify_attributes }}>
+              {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{%- endif -%}
+              {%- if block.type == 'text' -%}
+                <span>{{ block.settings.text | escape }}</span>
+              {%- else -%}
+                {%- assign image_width = s.image_height | times: block.settings.image.aspect_ratio | times: 2 | ceil | at_most: 2000 -%}
+                {{ block.settings.image | image_url: width: image_width | image_tag: loading: 'eager', widths: nil, alt: block.settings.image.alt }}
+              {%- endif -%}
+              {%- if block.settings.link != blank -%}</a>{%- endif -%}
+              {%- if s.separator != 'none' -%}
+                <span class="cm-separator" aria-hidden="true">
+                  {%- case s.separator -%}
+                    {%- when 'dot' -%}&bull;
+                    {%- when 'star' -%}&#9733;
+                    {%- when 'slash' -%}/
+                    {%- when 'wave' -%}
+                      <svg viewBox="0 0 36 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M2 8c4 0 4-5 8-5s4 5 8 5 4-5 8-5 4 5 8 5"/></svg>
+                  {%- endcase -%}
+                </span>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </custom-marquee>
+
+  <script>
+    if (!customElements.get('custom-marquee')) {
+      customElements.define('custom-marquee', class extends HTMLElement {
+        connectedCallback() {
+          // Wait a frame so the element's children are always parsed.
+          this.frame = requestAnimationFrame(() => this.start());
+        }
+
+        disconnectedCallback() {
+          cancelAnimationFrame(this.frame);
+          if (this.observer) this.observer.disconnect();
+        }
+
+        start() {
+          this.track = this.querySelector('.cm-track');
+          this.group = this.querySelector('.cm-group');
+          if (!this.track || !this.group) return;
+
+          this.observer = new ResizeObserver(() => this.build());
+          this.observer.observe(this);
+          this.observer.observe(this.group);
+
+          // Theme editor: hold still while a block is selected.
+          this.addEventListener('shopify:block:select', () => this.classList.add('is-paused'));
+          this.addEventListener('shopify:block:deselect', () => this.classList.remove('is-paused'));
+        }
+
+        build() {
+          const width = this.group.getBoundingClientRect().width;
+          if (!width) return;
+
+          // Enough copies to fill the screen, plus one for the loop.
+          const copies = Math.ceil(this.clientWidth / width);
+          while (this.track.children.length - 1 > copies) this.track.lastElementChild.remove();
+          while (this.track.children.length - 1 < copies) {
+            const clone = this.group.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            clone.querySelectorAll('[data-shopify-editor-block]').forEach((el) => el.removeAttribute('data-shopify-editor-block'));
+            clone.querySelectorAll('a').forEach((el) => el.setAttribute('tabindex', '-1'));
+            this.track.append(clone);
+          }
+
+          const speed = Number(this.dataset.speed) || 60;
+          this.style.setProperty('--cm-distance', `${width}px`);
+          this.style.setProperty('--cm-duration', `${width / speed}s`);
+          this.track.classList.add('is-ready');
+        }
+      });
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Custom marquee",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "header", "content": "Motion" },
+    { "type": "range", "id": "speed", "label": "Speed", "info": "Pixels per second. Higher is faster.", "min": 20, "max": 200, "step": 5, "default": 60 },
+    {
+      "type": "select", "id": "direction", "label": "Direction", "default": "normal",
+      "options": [
+        { "value": "normal", "label": "Right to left" },
+        { "value": "reverse", "label": "Left to right" }
+      ]
+    },
+    { "type": "checkbox", "id": "pause_on_hover", "label": "Pause on hover", "default": true },
+    { "type": "header", "content": "Text" },
+    {
+      "type": "select", "id": "font", "label": "Font", "default": "heading",
+      "options": [
+        { "value": "heading", "label": "Theme heading font" },
+        { "value": "body", "label": "Theme body font" }
+      ]
+    },
+    { "type": "range", "id": "size_desktop", "label": "Desktop text size", "min": 12, "max": 80, "step": 1, "unit": "px", "default": 22 },
+    { "type": "range", "id": "size_mobile", "label": "Mobile text size", "min": 12, "max": 60, "step": 1, "unit": "px", "default": 16 },
+    {
+      "type": "select", "id": "weight", "label": "Weight", "default": "600",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ]
+    },
+    { "type": "checkbox", "id": "uppercase", "label": "Uppercase", "default": false },
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "select", "id": "separator", "label": "Separator", "default": "wave",
+      "options": [
+        { "value": "wave", "label": "Wave" },
+        { "value": "dot", "label": "Dot" },
+        { "value": "star", "label": "Star" },
+        { "value": "slash", "label": "Slash" },
+        { "value": "none", "label": "None" }
+      ]
+    },
+    { "type": "range", "id": "gap", "label": "Space between items", "min": 8, "max": 120, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding", "label": "Top and bottom padding", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "image_height", "label": "Image height", "min": 16, "max": 160, "step": 2, "unit": "px", "default": 32 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#0B2A3F" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#FFFFFF" },
+    { "type": "color", "id": "separator_color", "label": "Separator", "default": "#6EC1D6" },
+    { "type": "header", "content": "Accessibility" },
+    { "type": "text", "id": "label", "label": "Screen reader label", "default": "Announcements" }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Your message here" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom marquee",
+      "blocks": [
+        { "type": "text", "settings": { "text": "100% Fitment Guarantee" } },
+        { "type": "text", "settings": { "text": "FREE Fast Shipping" } },
+        { "type": "text", "settings": { "text": "More shade on the water" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
