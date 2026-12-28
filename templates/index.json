@@ -9,56 +9,6 @@
  */
 {
   "sections": {
-    "custom_marquis_dHxV7h": {
-      "type": "custom-marquis",
-      "blocks": {
-        "text_QgGBzz": {
-          "type": "text",
-          "settings": {
-            "text": "100% Fitment Guarantee",
-            "link": ""
-          }
-        },
-        "text_6bdQed": {
-          "type": "text",
-          "settings": {
-            "text": "FREE Fast Shipping",
-            "link": ""
-          }
-        },
-        "text_63KwXc": {
-          "type": "text",
-          "settings": {
-            "text": "Hand Sewn in the USA",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "text_QgGBzz",
-        "text_6bdQed",
-        "text_63KwXc"
-      ],
-      "name": "Custom marquee",
-      "settings": {
-        "speed": 60,
-        "direction": "normal",
-        "pause_on_hover": true,
-        "font": "heading",
-        "size_desktop": 22,
-        "size_mobile": 16,
-        "weight": "600",
-        "uppercase": false,
-        "separator": "wave",
-        "gap": 32,
-        "padding": 16,
-        "image_height": 32,
-        "background": "#0b2a3f",
-        "text_color": "#ffffff",
-        "separator_color": "#6ec1d6",
-        "label": "Announcements"
-      }
-    },
     "hero_xUmzY4": {
       "type": "hero",
       "blocks": {
@@ -361,6 +311,56 @@
         "reflection_opacity": 75,
         "padding-block-start": 40,
         "padding-block-end": 40
+      }
+    },
+    "custom_marquis_dHxV7h": {
+      "type": "custom-marquis",
+      "blocks": {
+        "text_QgGBzz": {
+          "type": "text",
+          "settings": {
+            "text": "100% Fitment Guarantee",
+            "link": ""
+          }
+        },
+        "text_6bdQed": {
+          "type": "text",
+          "settings": {
+            "text": "FREE Fast Shipping",
+            "link": ""
+          }
+        },
+        "text_63KwXc": {
+          "type": "text",
+          "settings": {
+            "text": "Hand Sewn in the USA",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_QgGBzz",
+        "text_6bdQed",
+        "text_63KwXc"
+      ],
+      "name": "Custom marquee",
+      "settings": {
+        "speed": 60,
+        "direction": "normal",
+        "pause_on_hover": true,
+        "font": "heading",
+        "size_desktop": 22,
+        "size_mobile": 16,
+        "weight": "600",
+        "uppercase": false,
+        "separator": "wave",
+        "gap": 32,
+        "padding": 16,
+        "image_height": 32,
+        "background": "#0b2a3f",
+        "text_color": "#ffffff",
+        "separator_color": "#6ec1d6",
+        "label": "Announcements"
       }
     },
     "custom_liquid_KfrTWp": {
@@ -991,8 +991,8 @@
     }
   },
   "order": [
-    "custom_marquis_dHxV7h",
     "hero_xUmzY4",
+    "custom_marquis_dHxV7h",
     "custom_liquid_KfrTWp",
     "best_sellers_story_TfmKg8",
     "collection_list_YEcLjM",
