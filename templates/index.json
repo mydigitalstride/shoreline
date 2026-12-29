@@ -824,6 +824,14 @@
             "title": "",
             "link": "shopify://products/pontoon-boat-bimini-extension-kit"
           }
+        },
+        "category_bAJLPK": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/images_10.jpg",
+            "title": "Berkshire",
+            "link": "shopify://collections/pontoon-boat-bimini-extensions"
+          }
         }
       },
       "block_order": [
@@ -836,7 +844,8 @@
         "category_zEThbd",
         "category_pgFTye",
         "category_BhyNKU",
-        "category_fYXbyY"
+        "category_fYXbyY",
+        "category_bAJLPK"
       ],
       "custom_css": [
         "p {color: white !important;}",
