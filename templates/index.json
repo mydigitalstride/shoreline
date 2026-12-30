@@ -334,6 +334,56 @@
         "padding-block-end": 0
       }
     },
+    "custom_marquis_kUnTjX": {
+      "type": "custom-marquis",
+      "blocks": {
+        "text_jhdjTb": {
+          "type": "text",
+          "settings": {
+            "text": "100% Fitment Guarantee",
+            "link": ""
+          }
+        },
+        "text_6QM3z4": {
+          "type": "text",
+          "settings": {
+            "text": "FREE Fast Shipping",
+            "link": ""
+          }
+        },
+        "text_ABfUmq": {
+          "type": "text",
+          "settings": {
+            "text": "Hand Sewn in the USA",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_jhdjTb",
+        "text_6QM3z4",
+        "text_ABfUmq"
+      ],
+      "name": "Custom marquee",
+      "settings": {
+        "speed": 85,
+        "direction": "normal",
+        "pause_on_hover": true,
+        "font": "heading",
+        "size_desktop": 22,
+        "size_mobile": 16,
+        "weight": "600",
+        "uppercase": false,
+        "separator": "wave",
+        "gap": 32,
+        "padding": 16,
+        "image_height": 32,
+        "background": "#0b2a3f",
+        "text_color": "#ffffff",
+        "separator_color": "#6ec1d6",
+        "label": "Announcements"
+      }
+    },
     "best_sellers_story_TfmKg8": {
       "type": "best-sellers-story",
       "custom_css": [
@@ -961,6 +1011,7 @@
   "order": [
     "hero_xUmzY4",
     "custom_liquid_KfrTWp",
+    "custom_marquis_kUnTjX",
     "best_sellers_story_TfmKg8",
     "collection_list_YEcLjM",
     "custom_liquid_DdBALU",
